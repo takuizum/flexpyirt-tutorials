@@ -69,6 +69,21 @@ uv run --with "flexpyirt[plot] @ git+https://github.com/takuizum/flexpyirt@devel
 
 まだリリースされていない機能を使うノートブックは、flexpyirt のリリースまでブランチに置いておく。
 
+### Colab の実機で確かめる
+
+Colab に入っている Python、pandas、numpy、JAX は手元の環境と違うので、手元で動くノートブックが Colab で動かないことが
+ある。ノートブックのコードを変えたときと flexpyirt のリリースの前には、
+[Colab CLI](https://pypi.org/project/google-colab-cli/) で Colab そのものの上で実行する:
+
+```bash
+uv tool install google-colab-cli
+colab sessions                         # 初回は Google アカウントでサインインする
+scripts/run_on_colab.sh X              # 1 本だけ。引数なしなら全部
+```
+
+スクリプトは CPU の VM を借り、ノートブックごとに新しいカーネルで実行して、最後に VM を返す。まだ PyPI にない flexpyirt で
+確かめるときは `FLEXPYIRT` を指定する（スクリプトの冒頭を参照）。
+
 ## ライセンス
 
 MIT。データの権利はそれぞれの作者にある（各ノートブックの文献を参照）。

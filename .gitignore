@@ -6,3 +6,4 @@ __pycache__/
 .jax-cache/
 # Not committed: the checks install the newest flexpyirt on PyPI, as Colab does.
 uv.lock
+colab-output/

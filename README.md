@@ -73,6 +73,22 @@ uv run --with "flexpyirt[plot] @ git+https://github.com/takuizum/flexpyirt@devel
 
 A notebook that needs a feature not yet released waits on a branch until the flexpyirt release.
 
+### On a real Colab VM
+
+Colab ships its own Python, pandas, numpy and JAX, and they differ from a local environment, so
+a notebook that runs locally can still fail there. Before merging a change to the code of a
+notebook, and before a flexpyirt release, run the notebooks on Colab itself with the
+[Colab CLI](https://pypi.org/project/google-colab-cli/):
+
+```bash
+uv tool install google-colab-cli
+colab sessions                         # signs in with a Google account the first time
+scripts/run_on_colab.sh X              # one notebook; without arguments, all of them
+```
+
+The script rents a CPU VM, runs each notebook in a fresh kernel and releases the VM. To check the
+notebooks against a flexpyirt that is not on PyPI yet, set `FLEXPYIRT` (see the script).
+
 ## License
 
 MIT. The data sets belong to their authors; see the references in each notebook.

@@ -1,0 +1,50 @@
+[project]
+name = "flexpyirt-tutorials"
+version = "0"
+description = "Tutorial and case-study notebooks for flexpyirt"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# What the notebooks install on Colab: flexpyirt from PyPI and the readers of R data files.
+dependencies = [
+    "flexpyirt[plot]",
+    "pyreadr>=0.5",
+    "rdata>=0.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "nbconvert>=7",
+    "ipykernel>=6",
+]
+
+# Not a package: only an environment for running and checking the notebooks.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs the code of a notebook (fits the models, downloads the data)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "D"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # allow Japanese / math characters in strings and comments
+    "N803", "N806",                # allow math-style capital names (Q, J, ...)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.isort]
+# Sort flexpyirt after the third-party imports, as the notebooks did inside flexpyirt's repository.
+known-first-party = ["flexpyirt"]

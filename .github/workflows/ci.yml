@@ -1,0 +1,73 @@
+name: CI
+
+# - check: the notebooks come in pairs, link to themselves on Colab and are committed executed.
+# - run: the code of every notebook, one notebook per process.
+#   - pypi: with the newest flexpyirt on PyPI, which is what Colab installs. This is the gate.
+#   - develop: with flexpyirt's develop branch, to learn early that a change breaks a notebook.
+#     Weekly and on request only.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 18 * * 0"  # Mondays 03:17 JST
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -m "not slow"
+
+  # What Colab users get: the newest flexpyirt on PyPI.
+  run:
+    name: run (pypi, ${{ matrix.part }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"  # Colab's Python
+      - run: uv sync
+      - run: uv run --no-sync python -c "import flexpyirt, jax; print(flexpyirt.__version__, jax.__version__)"
+      - run: scripts/run_notebooks.sh ${{ matrix.part }} 3
+
+  # Early warning: flexpyirt's develop branch. Weekly and on request; a failure here means a
+  # notebook has to change with the next flexpyirt release.
+  run-develop:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: run (develop, ${{ matrix.part }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv pip install "flexpyirt[plot] @ git+https://github.com/takuizum/flexpyirt@develop"
+      - run: uv run --no-sync python -c "import flexpyirt, jax; print(flexpyirt.__version__, jax.__version__)"
+      - run: scripts/run_notebooks.sh ${{ matrix.part }} 3

@@ -41,6 +41,33 @@ Two public data sets analysed from the raw responses to the scores.
 | [LSAT Section 7](notebooks/lsat7.ipynb) | Classical item statistics; Rasch and 2PL models and the likelihood-ratio test between them; the estimates and standard errors next to R mirt's (they agree to about $10^{-9}$); S-X2 item fit, $M_2$ and local dependence; item curves, test information and a Wright map; summed-score conversion table and EAP scores | 1000 examinees, 5 dichotomous items (Bock & Lieberman, 1970) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/lsat7.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/lsat7.ja.ipynb) |
 | [A personality scale](notebooks/bfi.ipynb) | Parallel analysis of the 25 items; GRM and GPCM for the five neuroticism items; category curves, information and reliability; item fit and local dependence, and a two-facet model they point to; DIF between men and women with effect sizes; a two-factor model of neuroticism and extraversion; EAP scores | 2800 respondents, 25 six-point personality items (`bfi` from the R package psych), with missing answers | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/bfi.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/bfi.ja.ipynb) |
 
+## Benchmarks
+
+How long flexpyirt takes, measured on the machine the notebook runs on. Each notebook simulates its
+data with fixed seeds, times every fit in a new Python process, and shows the times in tables and
+a figure. The other programs are optional: a notebook skips the ones that are not installed and
+says so.
+
+| Benchmark | What it measures | Besides flexpyirt | Open |
+|---|---|---|---|
+| [Speed on a CPU, against R mirt](notebooks/perf_cpu.ipynb) | First fit of a process (with compilation) and later fits, plain EM and SQUAREM, with and without standard errors, for six simulated data sets; the same fits in R mirt; many groups; fitting many models at once (DIF tests, several starts) | R with mirt (optional) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_cpu.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_cpu.ja.ipynb) |
+| [GPU against the CPU of the same machine](notebooks/perf_gpu.ipynb) | The same fits on both devices and their speed-up; larger and multidimensional models and 10 to 200 groups; the float32 warmup; fitting many models at once | A GPU runtime (without one, only the CPU is timed) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_gpu.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_gpu.ja.ipynb) |
+| [Other IRT libraries](notebooks/perf_libraries.ipynb) | Estimation time of the same six data sets in flexpyirt, R mirt, TAM and ltm, and the Python packages mirt and IRTorch, with the log-likelihood each one reached | R with mirt, TAM and ltm; the Python packages `mirt` and `irtorch` (all optional) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_libraries.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_libraries.ja.ipynb) |
+| [MH-RM against R mirt](notebooks/perf_mhrm.ipynb) | `fit(method=MHRM())` against mirt's `method = "MHRM"` for three-factor 2PL and graded models of 2,000 to 50,000 respondents and an exploratory six-factor model: time, cycles and log-likelihood | R with mirt (optional) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ja.ipynb) |
+
+- The times stored in the notebooks are one run on one machine (an Apple M3 laptop; the GPU
+  notebook is stored from a run without a GPU). Run a notebook to get the times of your machine.
+- The times quoted in flexpyirt's documentation
+  ([Performance](https://takuizum.github.io/flexpyirt/performance/),
+  [Comparison with other libraries](https://takuizum.github.io/flexpyirt/comparison/)) are kept in
+  [`benchmarks/results`](benchmarks/results), with the machine and the versions of each run. They
+  were measured with the scripts these notebooks replace.
+- To store the outputs of `perf_libraries` with the other Python packages, execute it with
+  `uv run --with mirt --with irtorch jupyter nbconvert ...`; they are not dependencies of this
+  repository.
+- A benchmark notebook takes about 5 to 15 minutes on a CPU, longer with the other programs
+  installed, and a few tens of minutes on a Colab GPU.
+
 ## Notes
 
 - The notebooks install the newest flexpyirt on PyPI and use only features of that release.
@@ -51,8 +78,8 @@ Two public data sets analysed from the raw responses to the scores.
   [rdata](https://pypi.org/project/rdata/)); the first cell installs the reader. The LSAT7 data
   are built in the notebook from the published table of response patterns. The data are not
   distributed with flexpyirt or with this repository.
-- Each notebook takes a minute or a few on Colab's CPU, most of it compiling the models the first
-  time they are fitted.
+- Each tutorial and case study takes a minute or a few on Colab's CPU, most of it compiling the
+  models the first time they are fitted.
 - The [user guide](https://takuizum.github.io/flexpyirt/guide/) explains each function in more
   detail.
 

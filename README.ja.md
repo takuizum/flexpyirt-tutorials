@@ -40,6 +40,31 @@ Google Colab で動く（最初のコードセルが flexpyirt をインスト�
 | [LSAT 第 7 セクション](notebooks/lsat7.ja.ipynb) | 古典的な項目統計、Rasch モデルと 2PL モデルとその尤度比検定、推定値と標準誤差を R の mirt と並べた比較（$10^{-9}$ 程度まで一致）、S-X2 による項目適合度、$M_2$、局所依存、項目特性曲線・テスト情報量・Wright マップ、合計得点の換算表と EAP 得点 | 1000 人、2 値項目 5 つ（Bock & Lieberman, 1970） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/lsat7.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/lsat7.ipynb) |
 | [性格尺度](notebooks/bfi.ja.ipynb) | 25 項目の平行分析、神経症傾向 5 項目への GRM と GPCM、カテゴリ特性曲線・情報量・信頼性、項目適合度と局所依存およびそこから導かれる 2 側面のモデル、男女間の DIF と効果量、神経症傾向と外向性の 2 因子モデル、EAP 得点 | 2800 人、6 件法の性格項目 25 個（R の psych パッケージの `bfi`）、欠測あり | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/bfi.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/bfi.ipynb) |
 
+## ベンチマーク
+
+flexpyirt の推定にかかる時間を、ノートブックを実行したマシンで測る。どのノートブックも、シードを固定してデータを
+生成し、推定ごとに新しい Python のプロセスで時間を測り、結果を表と図にまとめる。ほかのプログラムは任意で、入って
+いないものは省き、省いたことを表示する。
+
+| ベンチマーク | 測るもの | flexpyirt のほかに使うもの | 開く |
+|---|---|---|---|
+| [CPU での速さと R mirt との比較](notebooks/perf_cpu.ja.ipynb) | 6 つの模擬データについて、プロセスで最初の推定（コンパイルを含む）と 2 回目以降の推定、EM と SQUAREM、標準誤差の有無。同じ推定を R の mirt で行った時間。多数の群。多数のモデルをまとめて推定する場合（DIF の検定、複数の初期値） | R と mirt（任意） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_cpu.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_cpu.ipynb) |
+| [GPU と同じマシンの CPU の比較](notebooks/perf_gpu.ja.ipynb) | 同じ推定を両方のデバイスで行った時間と速度比。大きいモデル、多次元のモデル、10〜200 群。float32 のウォームアップ。多数のモデルをまとめて推定する場合 | GPU のランタイム（なければ CPU だけを測る） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_gpu.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_gpu.ipynb) |
+| [ほかの IRT ライブラリとの比較](notebooks/perf_libraries.ja.ipynb) | 同じ 6 つのデータを flexpyirt、R の mirt・TAM・ltm、Python の mirt・IRTorch で推定した時間と、それぞれが達した対数尤度 | R と mirt・TAM・ltm、Python の `mirt` と `irtorch`（どれも任意） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_libraries.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_libraries.ipynb) |
+| [MH-RM と R mirt の比較](notebooks/perf_mhrm.ja.ipynb) | `fit(method=MHRM())` と mirt の `method = "MHRM"`。2,000〜50,000 人の 3 因子の 2PL と段階反応モデル、探索的な 6 因子モデルについて、時間、サイクル数、対数尤度 | R と mirt（任意） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ipynb) |
+
+- ノートブックに保存されている時間は、1 台のマシン（Apple M3 のノート PC）での 1 回の実行結果である。GPU の
+  ノートブックは Google Colab の T4 のランタイムで実行した。自分のマシンの時間は、ノートブックを実行して測る。
+- flexpyirt のドキュメント（[計算速度](https://takuizum.github.io/flexpyirt/ja/performance/)、
+  [ほかのライブラリとの比較](https://takuizum.github.io/flexpyirt/ja/comparison/)）に載っている時間の元の記録は
+  [`benchmarks/results`](benchmarks/results) にあり、測定したマシンとバージョンも記録してある。これらは、この
+  ノートブックに置き換える前のスクリプトで測った。
+- `perf_libraries` の出力をほかの Python パッケージ込みで保存するときは、
+  `uv run --with mirt --with irtorch jupyter nbconvert ...` で実行する。この 2 つはこのリポジトリの依存には入れて
+  いない。
+- ベンチマークのノートブックは CPU で 5〜15 分ほどかかる。ほかのプログラムが入っていればその分長くなる。Colab の
+  T4 では 40 分ほどかかる。
+
 ## 補足
 
 - ノートブックは PyPI の最新の flexpyirt をインストールし、そのリリースにある機能だけを使う。
@@ -49,7 +74,7 @@ Google Colab で動く（最初のコードセルが flexpyirt をインスト�
   CRAN のミラーから（[rdata](https://pypi.org/project/rdata/) で読む）取得する。読むためのパッケージは最初のセルが
   インストールする。LSAT7 のデータは、公表されている解答パターンの表からノートブックの中で作る。データは flexpyirt にも
   このリポジトリにも同梱していない。
-- Colab の CPU で、それぞれ 1 分から数分で終わる。大半は、初めて推定するときにモデルをコンパイルする時間である。
+- チュートリアルとケーススタディは、Colab の CPU でそれぞれ 1 分から数分で終わる。大半は、初めて推定するときにモデルをコンパイルする時間である。
 - 関数ごとの詳しい説明は[ユーザーガイド](https://takuizum.github.io/flexpyirt/ja/guide/)にある。
 
 ## ノートブックを変えるとき

@@ -56,7 +56,7 @@ says so.
 | [MH-RM against R mirt](notebooks/perf_mhrm.ipynb) | `fit(method=MHRM())` against mirt's `method = "MHRM"` for three-factor 2PL and graded models of 2,000 to 50,000 respondents and an exploratory six-factor model: time, cycles and log-likelihood | R with mirt (optional) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ja.ipynb) |
 
 - The times stored in the notebooks are one run on one machine (an Apple M3 laptop; the GPU
-  notebook is stored from a run without a GPU). Run a notebook to get the times of your machine.
+  notebook was run on a Google Colab T4 runtime). Run a notebook to get the times of your machine.
 - The times quoted in flexpyirt's documentation
   ([Performance](https://takuizum.github.io/flexpyirt/performance/),
   [Comparison with other libraries](https://takuizum.github.io/flexpyirt/comparison/)) are kept in
@@ -66,7 +66,7 @@ says so.
   `uv run --with mirt --with irtorch jupyter nbconvert ...`; they are not dependencies of this
   repository.
 - A benchmark notebook takes about 5 to 15 minutes on a CPU, longer with the other programs
-  installed, and a few tens of minutes on a Colab GPU.
+  installed, and about 40 minutes on a Colab T4.
 
 ## Notes
 

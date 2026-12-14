@@ -54,7 +54,7 @@ flexpyirt の推定にかかる時間を、ノートブックを実行したマ�
 | [MH-RM と R mirt の比較](notebooks/perf_mhrm.ja.ipynb) | `fit(method=MHRM())` と mirt の `method = "MHRM"`。2,000〜50,000 人の 3 因子の 2PL と段階反応モデル、探索的な 6 因子モデルについて、時間、サイクル数、対数尤度 | R と mirt（任意） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpyirt-tutorials/blob/main/notebooks/perf_mhrm.ipynb) |
 
 - ノートブックに保存されている時間は、1 台のマシン（Apple M3 のノート PC）での 1 回の実行結果である。GPU の
-  ノートブックは GPU のない環境で実行したものを保存している。自分のマシンの時間は、ノートブックを実行して測る。
+  ノートブックは Google Colab の T4 のランタイムで実行した。自分のマシンの時間は、ノートブックを実行して測る。
 - flexpyirt のドキュメント（[計算速度](https://takuizum.github.io/flexpyirt/ja/performance/)、
   [ほかのライブラリとの比較](https://takuizum.github.io/flexpyirt/ja/comparison/)）に載っている時間の元の記録は
   [`benchmarks/results`](benchmarks/results) にあり、測定したマシンとバージョンも記録してある。これらは、この
@@ -63,7 +63,7 @@ flexpyirt の推定にかかる時間を、ノートブックを実行したマ�
   `uv run --with mirt --with irtorch jupyter nbconvert ...` で実行する。この 2 つはこのリポジトリの依存には入れて
   いない。
 - ベンチマークのノートブックは CPU で 5〜15 分ほどかかる。ほかのプログラムが入っていればその分長くなる。Colab の
-  GPU では数十分かかる。
+  T4 では 40 分ほどかかる。
 
 ## 補足
 

@@ -86,6 +86,36 @@ def test_notebooks_are_committed_executed(name: str) -> None:
     assert not failed, f"{name} has error outputs: {[o['ename'] for o in failed]}"
 
 
+@pytest.mark.parametrize("name", NOTEBOOKS)
+def test_markdown_has_no_control_characters(name: str) -> None:
+    # A notebook written from Python without raw strings turns "\theta" into a tab and "\approx"
+    # into a bell, and the formula silently breaks.
+    bad = [
+        i
+        for i, c in enumerate(_cells(name))
+        if c["cell_type"] == "markdown" and re.search(r"[\x00-\x09\x0b-\x1f]", _source(c))
+    ]
+    assert not bad, f"{name}: control characters in markdown cells {bad}"
+
+
+@pytest.mark.parametrize("name", NOTEBOOKS)
+def test_links_to_other_notebooks_resolve(name: str) -> None:
+    text = "\n".join(_source(c) for c in _cells(name) if c["cell_type"] == "markdown")
+    targets = re.findall(r"\]\(([\w.-]+\.ipynb)(?:#[^)]*)?\)", text)
+    missing = sorted({t for t in targets if t not in NOTEBOOKS})
+    assert not missing, f"{name} links to notebooks that do not exist: {missing}"
+    if name.endswith(".ja.ipynb"):
+        # The Japanese notebooks link to the Japanese versions, except for the language switch.
+        english = sorted({t for t in targets if not t.endswith(".ja.ipynb")} - {_counterpart(name)})
+        assert not english, f"{name} links to English notebooks: {english}"
+
+
+def _counterpart(name: str) -> str:
+    if name.endswith(".ja.ipynb"):
+        return name.removesuffix(".ja.ipynb") + ".ipynb"
+    return name.removesuffix(".ipynb") + ".ja.ipynb"
+
+
 @pytest.mark.parametrize("name", ["README.md", "README.ja.md"])
 def test_readme_lists_every_notebook(name: str) -> None:
     text = (ROOT / name).read_text(encoding="utf-8")

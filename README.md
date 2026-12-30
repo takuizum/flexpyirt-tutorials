@@ -91,8 +91,9 @@ says so.
   are built in the notebook from the published table of response patterns. The data are not
   distributed with flexpyirt or with this repository.
 - Most tutorials and case studies take one to five minutes on Colab's CPU, most of it compiling
-  the models the first time they are fitted. Tutorials 5, 7, 16 and 26 take 6 to 11 minutes,
-  Tutorial 27 (posterior sampling) about 20 and Tutorial 25 (five-factor models) about 25.
+  the models the first time they are fitted. Tutorials 5, 7, 16, 22 and 26 take 6 to 11 minutes,
+  Tutorial 21 (MH-RM) about 13, Tutorial 27 (posterior sampling) about 20 and Tutorial 25
+  (five-factor models by three estimators) about 25.
   These are the times of one run with flexpyirt 0.6.0.
 - The [user guide](https://takuizum.github.io/flexpyirt/guide/) explains each function in more
   detail.
